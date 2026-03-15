@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import PluginScripts from "@/components/PluginScripts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +25,35 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+         {/* Google Fonts */}
+         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap"
+          rel="stylesheet"
+        />
+          {/* Plugin CSS */}
+        <link rel="stylesheet" href="/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/css/slicknav.min.css" />
+        <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="/css/all.min.css" />
+        <link rel="stylesheet" href="/css/animate.css" />
+        <link rel="stylesheet" href="/css/magnific-popup.css" />
+        <link rel="stylesheet" href="/css/mousecursor.css" />
+        <link rel="stylesheet" href="/css/custom.css" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+
+         {/* JS Plugins */}
+         <PluginScripts />
       </body>
     </html>
   );
